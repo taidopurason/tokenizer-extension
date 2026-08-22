@@ -4,7 +4,7 @@ This repository provides a lightweight toolkit for extending and pruning the voc
 It primarily supports HuggingFace **byte-level BPE** tokenizers (e.g., Llama-3, Qwen-2.5), with partial support for **SentencePiece BPE** tokenizers (e.g., Llama-2) via both HuggingFace Transformers and the original SentencePiece implementation.
 
 The toolkit implements **continued BPE training** for vocabulary extension as well as **vocabulary pruning** strategies presented in our paper:  
-[**Teaching Old Tokenizers New Words: Efficient Tokenizer Adaptation for Pre-trained Models**](https://arxiv.org/abs/2512.03989) (preprint).
+[**Teaching Old Tokenizers New Words: Efficient Tokenizer Adaptation for Pre-trained Models**](https://aclanthology.org/2026.findings-eacl.341/).
 
 **Usage Guide:**
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/taidopurason/tokenizer-extension/blob/main/tokenizer_extension_example.ipynb)
@@ -200,13 +200,24 @@ See scripts in the `scripts/` directory for command line usage of the tools.
 
 ## Citation
 ````
-@misc{purason2025teachingoldtokenizersnew,
-      title={Teaching Old Tokenizers New Words: Efficient Tokenizer Adaptation for Pre-trained Models}, 
-      author={Taido Purason and Pavel Chizhov and Ivan P. Yamshchikov and Mark Fishel},
-      year={2025},
-      eprint={2512.03989},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2512.03989}, 
+@inproceedings{purason-etal-2026-teaching,
+    title = "Teaching Old Tokenizers New Words: Efficient Tokenizer Adaptation for Pretrained Models",
+    author = "Purason, Taido  and
+      Chizhov, Pavel  and
+      Yamshchikov, Ivan P.  and
+      Fishel, Mark",
+    editor = "Demberg, Vera  and
+      Inui, Kentaro  and
+      Marquez, Llu{\'i}s",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EACL} 2026",
+    month = mar,
+    year = "2026",
+    address = "Rabat, Morocco",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-eacl.341/",
+    doi = "10.18653/v1/2026.findings-eacl.341",
+    pages = "6492--6516",
+    ISBN = "979-8-89176-386-9",
+    abstract = "Tokenizer adaptation plays an important role in adapting pre-trained language models to new domains or languages. In this work, we address two complementary aspects of this process: vocabulary extension and pruning. The common approach to extension trains a new tokenizer on domain-specific text and appends the tokens that do not overlap with the existing vocabulary, which often results in many tokens that are unreachable or never used. We propose continued BPE training that extends a pre-trained tokenizer by continuing the BPE merge learning process on new data. Experiments across multiple languages and model families show that this approach improves tokenization efficiency and leads to better utilization of added vocabulary. We also introduce leaf-based vocabulary pruning, which removes redundant tokens while preserving model quality. Together, these methods provide practical tools for controlled vocabulary modification, which we release as an open-source toolkit."
 }
 ````
